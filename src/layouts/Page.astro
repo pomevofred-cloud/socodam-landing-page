@@ -1,0 +1,58 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { getImage } from 'astro:assets';
+import crew from '../assets/photos/crew.jpg';
+import { site } from '../content/site';
+import type { SiteContent } from '../content';
+
+interface Props { t: SiteContent }
+const { t } = Astro.props;
+const asset = (path: string) => import.meta.env.BASE_URL + path;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: crew, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 80 });
+const fontFace = [['slash', 300], ['regular', 400], ['medium', 500]]
+  .map(([file, weight]) => `@font-face{font-family:'Neue Montreal';font-weight:${weight};font-display:swap;src:url('${asset(`fonts/neue-montreal-${file}.woff2`)}') format('woff2')}`)
+  .join('');
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    {!site.indexable && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SOCODAM" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={asset('favicon-48.png')} type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="preload" href={asset('fonts/neue-montreal-medium.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={asset('fonts/neue-montreal-regular.woff2')} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFace} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">{t.skip}</a>
+    <slot />
+    <script>import '../scripts/main';</script>
+  </body>
+</html>
+
+<style>
+  .skip { position: fixed; left: 1rem; top: 1rem; z-index: 20; padding: 0.9rem 1.25rem; background: var(--black); color: var(--white); font-weight: 500; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+</style>

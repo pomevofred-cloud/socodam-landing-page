@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+import logo from '../assets/logos/socodam.svg?url';
+import type { SiteContent } from '../content';
+interface Props { t: SiteContent['footer'] }
+const { t } = Astro.props;
+---
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <img src={logo} alt="SOCODAM" width="1226" height="333" loading="lazy" />
+      <p>{t.tagline}</p>
+    </div>
+    <nav aria-label={t.navLabel}>
+      <ul>{t.nav.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+    </nav>
+    <div class="legal">
+      <p>{t.copyright}</p>
+      <div class="notices">{t.notices.map((notice) => <button type="button" data-dialog={notice.id}>{notice.label}</button>)}</div>
+    </div>
+  </div>
+</footer>
+
+{t.notices.map((notice) => (
+  <dialog id={notice.id} aria-labelledby={`${notice.id}-title`}>
+    <form method="dialog"><button aria-label={t.close}><Icon name="x" /></button></form>
+    <h2 id={`${notice.id}-title`}>{notice.label}</h2>
+    {notice.paragraphs.map((text) => <p>{text}</p>)}
+  </dialog>
+))}
+
+<style>
+  footer { background: var(--bone); font-size: var(--fs-small); text-align: center; padding-bottom: max(var(--s4), env(safe-area-inset-bottom)); }
+  .brand { border-top: var(--hairline) solid var(--black); padding-top: clamp(3rem, calc(76 * var(--d)), 6rem); }
+  .brand img { width: clamp(250px, calc(392 * var(--d)), 520px); margin-inline: auto; }
+  .brand p { max-width: 18rem; margin: var(--s4) auto 0; font-weight: 500; text-wrap: balance; }
+
+  a, button { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: underline transparent; text-underline-offset: 0.3em; transition: color var(--fast); }
+  nav ul { display: grid; grid-template-columns: 1fr 1fr; max-width: 21rem; margin: var(--s5) auto 0; }
+  .legal { display: grid; justify-items: center; gap: var(--s1); margin-top: var(--s4); font-size: var(--fs-note); }
+  .legal p { order: 1; color: var(--text-soft); }
+  .notices { display: flex; gap: var(--s5); }
+  .notices button { padding-inline: var(--s1); }
+
+  @media (min-width: 48rem) {
+    .brand p { max-width: none; }
+    nav ul { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(1.5rem, calc(40 * var(--d)), 3.5rem); max-width: none; }
+    .legal { display: flex; justify-content: space-between; align-items: center; margin-top: clamp(2rem, calc(48 * var(--d)), 4rem); }
+    .legal p { order: 0; }
+  }
+  @media (hover: hover) { a:hover, .notices button:hover { color: var(--red-deep); text-decoration-color: currentColor; } }
+
+  dialog {
+    width: min(38rem, calc(100vw - 2 * var(--s3)));
+    max-height: calc(100vh - 2 * var(--s5));
+    margin: auto;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 0;
+    border-top: 6px solid var(--red);
+    background: var(--white);
+    color: var(--text);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: rgb(14 12 11 / 0.7); }
+  dialog form { float: right; margin: -0.6rem -0.6rem 0 0; }
+  dialog form button { justify-content: center; width: 2.9rem; height: 2.9rem; font-size: 1.25rem; }
+  dialog h2 { font-size: 2.25rem; }
+  dialog p { margin-top: var(--s3); font-size: 1.0625rem; line-height: 1.5; color: var(--text-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: open 350ms var(--ease); }
+  }
+  @keyframes open { from { opacity: 0; transform: translateY(16px); } }
+</style>

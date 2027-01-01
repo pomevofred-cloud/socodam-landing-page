@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+import logo from '../assets/logos/socodam.svg?url';
+import type { SiteContent } from '../content';
+
+interface Props { t: SiteContent['header']; phone: string }
+const { t, phone } = Astro.props;
+---
+<header class="header" data-header>
+  <a class="side contact" href="#contact">{t.contact}<Icon name="chevron-down" stroke={1.8} /></a>
+  <a class="side call" href={phone} aria-label={t.call}><Icon name="phone" /></a>
+  <a class="brand" href="#top" aria-label={t.home}><img src={logo} alt="" width="1226" height="333" /></a>
+  <a class="track" href="#track">
+    <span class="track-label">{t.track}</span>
+    <Icon name="chevron-down" stroke={1.9} class="track-chevron" />
+    <Icon name="search" stroke={1.9} class="track-search" />
+  </a>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    height: var(--header);
+    background: var(--white);
+    border-bottom: var(--hairline) solid transparent;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    transition: height 450ms var(--ease), border-color var(--fast);
+  }
+  .header[data-compact] { height: var(--header-min); border-color: var(--rule); }
+
+  .side, .track, .brand { display: flex; align-items: center; }
+  .side { justify-self: start; gap: var(--s1); padding-inline: var(--gutter) var(--s3); }
+  .contact { display: none; }
+  .call { font-size: 1.25rem; }
+
+  .brand img { width: var(--header-logo); height: auto; transition: width 450ms var(--ease); }
+  .header[data-compact] .brand img { width: var(--header-logo-min); }
+
+  .track {
+    justify-self: end;
+    justify-content: center;
+    min-width: 68px;
+    padding-right: env(safe-area-inset-right);
+    background: var(--red);
+    color: var(--white);
+    transition: background-color var(--fast);
+  }
+  .track :global(.track-chevron) { display: none; }
+  /* Icon only on phones, but still named for screen readers. */
+  .track-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .track :global(.track-search) { font-size: 1.3rem; }
+
+  @media (min-width: 48rem) {
+    .contact { display: flex; }
+    .call { display: none; }
+    .track { gap: var(--s5); padding-inline: var(--s4); }
+    .track :global(.track-chevron) { display: block; }
+    .track-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+    .track :global(.track-search) { display: none; }
+  }
+
+  @media (min-width: 64rem) {
+    .track { min-width: calc(212 * var(--d)); justify-content: space-between; }
+  }
+
+  @media (hover: hover) {
+    .side:hover { color: var(--red); }
+    .track:hover { background: var(--red-deep); }
+  }
+</style>

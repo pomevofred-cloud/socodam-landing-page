@@ -1,0 +1,34 @@
+---
+import Button from './Button.astro';
+import Headline from './Headline.astro';
+import Icon from './Icon.astro';
+import type { SiteContent } from '../content';
+interface Props { t: SiteContent['contact'] }
+const { t } = Astro.props;
+const quote = `mailto:${t.email}?subject=${encodeURIComponent(t.quoteSubject)}&body=${encodeURIComponent(t.quoteBody.replace(/\n/g, '\r\n'))}`;
+---
+<section id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <Headline lines={t.headline} id="contact-title" class="contact-headline" />
+    <Button href={quote} variant="white" icon="arrow-right" class="quote">{t.quote}</Button>
+    <address>
+      <a href={t.phone.href}><Icon name="phone" />{t.phone.label}</a>
+      <a href={`mailto:${t.email}`}><Icon name="mail" />{t.email}</a>
+      <a href={t.address.href} target="_blank" rel="noopener noreferrer"><Icon name="map-pin" />{t.address.label}</a>
+    </address>
+  </div>
+</section>
+
+<style>
+  section { background: var(--red); color: var(--white); text-align: center; padding-block: clamp(4rem, calc(100 * var(--d)), 8.5rem) clamp(2.75rem, calc(78 * var(--d)), 6.5rem); }
+  section :global(.contact-headline) { font-size: var(--fs-h2-contact); letter-spacing: -0.038em; text-wrap: balance; }
+  section :global(.quote) { margin: clamp(2rem, calc(48 * var(--d)), 4rem) auto 0; }
+  address { display: grid; justify-items: center; margin-top: var(--s4); font-style: normal; font-weight: 500; font-size: clamp(0.9rem, 4.6vw, 1.125rem); }
+  address a { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.9rem; text-decoration: underline transparent; text-underline-offset: 0.3em; transition: text-decoration-color var(--fast); }
+
+  @media (min-width: 48rem) {
+    section :global(.quote) { max-width: max(20rem, calc(380 * var(--d))); }
+    address { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(1.75rem, calc(72 * var(--d)), 6rem); margin-top: clamp(1.75rem, calc(56 * var(--d)), 4.5rem); font-size: clamp(1rem, calc(20 * var(--d)), 1.6rem); }
+  }
+  @media (hover: hover) { address a:hover { text-decoration-color: currentColor; } }
+</style>

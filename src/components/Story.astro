@@ -1,0 +1,65 @@
+---
+import Headline from './Headline.astro';
+import Photo from './Photo.astro';
+import archive from '../assets/photos/archive.jpg';
+import team from '../assets/photos/team.jpg';
+import type { SiteContent } from '../content';
+
+interface Props { t: SiteContent['story'] }
+const { t } = Astro.props;
+---
+<section id="story" aria-labelledby="story-title">
+  <div class="intro wrap">
+    <Headline lines={t.headline} id="story-title" />
+    <p data-reveal>{t.text}</p>
+  </div>
+  <div class="eras">
+    <figure class="archive">
+      <Photo src={archive} alt={t.then.photoAlt} sizes="(min-width: 48rem) 56vw, 105vw" class="archive-photo" />
+      <figcaption>{t.then.caption}</figcaption>
+    </figure>
+    <div class="era then"><p class="year" data-reveal>{t.then.year}</p><p class="note">{t.then.text}</p></div>
+    <Photo src={team} alt={t.now.photoAlt} sizes="(min-width: 48rem) 60vw, 125vw" class="team-photo" />
+    <div class="era now"><p class="year" data-reveal>{t.now.year}</p><p class="note">{t.now.text}</p></div>
+  </div>
+</section>
+
+<style>
+  section { padding-top: var(--section); }
+  .intro { display: grid; gap: var(--s4); padding-bottom: clamp(2.25rem, calc(66 * var(--d)), 5.5rem); }
+  .intro p { color: var(--text-soft); max-width: 38ch; }
+
+  .archive { position: relative; display: grid; }
+  figcaption {
+    position: absolute;
+    inset: auto auto 0 0;
+    padding: 0.55rem var(--s4) 0.55rem var(--gutter);
+    background: var(--white);
+    font-size: var(--fs-note);
+    font-weight: 500;
+  }
+  .eras :global(.archive-photo) { aspect-ratio: 3 / 2; --focus: 50% 30%; }
+  .eras :global(.team-photo) { aspect-ratio: 390 / 280; --focus: 22% 60%; }
+
+  .era { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s2); padding: var(--s3) var(--gutter) var(--s5); color: var(--white); }
+  .then { background: var(--red); --size: var(--fs-year-then); }
+  .now { background: var(--black); --size: var(--fs-year-now); }
+  .year { font-size: var(--size); font-weight: 500; line-height: 0.95; letter-spacing: -0.05em; margin-inline-start: -0.03em; }
+  .note { font-weight: 500; }
+
+  @media (min-width: 48rem) {
+    .intro { grid-template-columns: 2fr 1fr; align-items: start; gap: var(--s6); }
+    .intro p { padding-top: 0.4em; }
+    .eras { display: grid; grid-template-columns: repeat(9, 1fr); grid-auto-rows: minmax(calc(500 * var(--d)), auto); }
+    .archive { grid-column: 1 / 6; }
+    .then { grid-column: 6 / 10; }
+    .now { grid-column: 1 / 5; grid-row: 2; }
+    .eras :global(.team-photo) { grid-column: 5 / 10; grid-row: 2; }
+    .eras :global(.archive-photo), .eras :global(.team-photo) { aspect-ratio: auto; position: relative; }
+    .eras :global(picture) { position: absolute; inset: 0; }
+    .era { padding-block: calc(24 * var(--d)) clamp(1.5rem, calc(64 * var(--d)), 5rem); }
+    .then { padding-inline: calc(46 * var(--d)) calc(24 * var(--d)); }
+    .now { padding-right: calc(24 * var(--d)); }
+    .year { line-height: 1; }
+  }
+</style>

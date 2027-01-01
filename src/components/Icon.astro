@@ -1,0 +1,15 @@
+---
+import icons from '../content/icons.json';
+import type { IconName } from '../content';
+
+interface Props { name: IconName; stroke?: number; class?: string }
+const { name, stroke = 1.6, class: className } = Astro.props;
+const shapes = icons[name] as unknown as [string, Record<string, string>][];
+---
+<svg class:list={['icon', className]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {shapes.map(([Tag, attrs]) => <Tag {...attrs} />)}
+</svg>
+
+<style>
+  .icon { width: 1.25em; height: 1.25em; flex: none; }
+</style>

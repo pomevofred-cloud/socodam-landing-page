@@ -1,0 +1,37 @@
+---
+import Page from '../layouts/Page.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Proof from './Proof.astro';
+import Story from './Story.astro';
+import Services from './Services.astro';
+import Industries from './Industries.astro';
+import Companies from './Companies.astro';
+import Tracking from './Tracking.astro';
+import Contact from './Contact.astro';
+import Newsletter from './Newsletter.astro';
+import Footer from './Footer.astro';
+import { content, type Locale } from '../content';
+
+interface Props { locale: Locale }
+const t = content[Astro.props.locale];
+---
+<Page t={t}>
+  <Header t={t.header} phone={t.contact.phone.href} />
+  <main id="content" tabindex="-1">
+    <Hero t={t.hero} />
+    <Proof t={t.proof} />
+    <Story t={t.story} />
+    <Services t={t.services} />
+    <Industries t={t.industries} />
+    <Companies t={t.companies} />
+    <Tracking t={t.tracking} email={t.contact.email} />
+    <Contact t={t.contact} />
+    <Newsletter t={t.newsletter} />
+  </main>
+  <Footer t={t.footer} />
+</Page>
+
+<style>
+  main:focus { outline: none; box-shadow: none; }
+</style>

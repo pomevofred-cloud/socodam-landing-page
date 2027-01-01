@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../content';
+
+interface Props {
+  href?: string;
+  variant?: 'red' | 'white' | 'outline' | 'black';
+  icon?: IconName;
+  type?: 'button' | 'submit';
+  class?: string;
+}
+const { href, variant = 'red', icon, type = 'button', class: className } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class:list={['button', variant, className]} href={href} type={href ? undefined : type}>
+  <span><slot /></span>
+  {icon && <Icon name={icon} stroke={1.9} class={`button-icon ${icon}`} />}
+</Tag>
+
+<style>
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s4);
+    min-height: var(--control);
+    padding: var(--s2) var(--s4);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: start;
+    border: 1.5px solid transparent;
+    touch-action: manipulation;
+    transition: background-color var(--fast), color var(--fast), border-color var(--fast);
+  }
+  .red { background: var(--red); color: var(--white); }
+  .white { background: var(--white); color: var(--black); }
+  .black { background: var(--black); color: var(--white); justify-content: center; }
+  .outline { color: var(--white); border-color: var(--white); }
+  .button-icon { transition: transform 350ms var(--ease); }
+  .button:active { transform: scale(0.985); }
+
+  @media (hover: hover) {
+    .red:hover { background: var(--red-deep); }
+    .white:hover { background: var(--black); color: var(--white); }
+    .black:hover { background: var(--red); }
+    .outline:hover { background: var(--white); color: var(--black); }
+    .button:hover .arrow-right { transform: translateX(5px); }
+    .button:hover .chevron-down { transform: translateY(4px); }
+  }
+</style>

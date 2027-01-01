@@ -1,0 +1,68 @@
+---
+import Button from './Button.astro';
+import Headline from './Headline.astro';
+import Photo from './Photo.astro';
+import crew from '../assets/photos/crew.jpg';
+import type { SiteContent } from '../content';
+
+interface Props { t: SiteContent['hero'] }
+const { t } = Astro.props;
+---
+<section class="hero">
+  <div class="wrap"><Headline as="h1" lines={t.headline} class="headline" /></div>
+  <div class="stage">
+    <Photo src={crew} alt={t.photoAlt} eager sizes="(min-width: 64rem) 67vw, (min-width: 48rem) 75vw, 135vw" class="hero-photo" />
+    <div class="panel">
+      <p>{t.text}</p>
+      <div class="actions">
+        <Button href="#story" variant="white" icon="chevron-down">{t.discover}</Button>
+        <Button href="#track" variant="outline" icon="chevron-down">{t.track}</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: calc(var(--header) + 1.5rem); }
+  .hero :global(.headline) {
+    font-size: var(--fs-hero);
+    line-height: 0.97;
+    margin-inline-start: -0.04em;
+    padding-bottom: 0.6em;
+    text-wrap: pretty;
+  }
+  .hero :global(.hero-photo) { aspect-ratio: 390 / 370; --focus: 36% 30%; }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s5);
+    padding: var(--s5) var(--gutter);
+    background: var(--red);
+    color: var(--white);
+  }
+  .panel p { font-size: var(--fs-lead); font-weight: 500; line-height: 1.4; max-width: 34ch; }
+  .actions { display: grid; gap: var(--s2); }
+
+  @media (min-width: 48rem) {
+    .hero { padding-top: calc(var(--header) + clamp(1rem, calc(34 * var(--d)), 3rem)); }
+    .hero :global(.headline) { white-space: nowrap; padding-bottom: 0.42em; }
+    .stage { display: grid; grid-template-columns: minmax(20rem, 1fr) 2fr; }
+    .panel {
+      order: -1;
+      justify-content: space-between;
+      padding: clamp(1.75rem, calc(50 * var(--d)), 4rem) clamp(1.5rem, calc(56 * var(--d)), 4rem) clamp(1.75rem, calc(48 * var(--d)), 4rem) var(--gutter);
+    }
+    .panel p { font-weight: 400; }
+    .hero :global(.hero-photo) { aspect-ratio: auto; height: 100%; min-height: clamp(27rem, calc(640 * var(--d)), 54rem); --focus: 50% 18%; position: relative; }
+    .hero :global(.hero-photo picture) { position: absolute; inset: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero :global(.line) { animation: rise 900ms var(--ease) both; }
+    .hero :global(.line:nth-child(2)) { animation-delay: 70ms; }
+    .hero :global(.line:nth-child(3)) { animation-delay: 140ms; }
+    .hero :global(.hero-photo img) { animation: settle 1.8s var(--ease) both; }
+  }
+  @keyframes rise { from { transform: translateY(0.35em); } }
+  @keyframes settle { from { transform: scale(1.06); } }
+</style>

@@ -1,0 +1,47 @@
+---
+import Button from './Button.astro';
+import Headline from './Headline.astro';
+import type { SiteContent } from '../content';
+interface Props { t: SiteContent['newsletter'] }
+const { t } = Astro.props;
+---
+<section aria-labelledby="newsletter-title">
+  <div class="wrap grid">
+    <Headline lines={t.headline} id="newsletter-title" class="newsletter-headline" />
+    <p class="text">{t.text}</p>
+    <div class="sign-up">
+      <form novalidate data-newsletter data-empty={t.messages.empty} data-invalid={t.messages.invalid} data-demo={t.messages.demo}>
+        <label class="visually-hidden" for="email">{t.label}</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder={t.placeholder} required aria-describedby="newsletter-message newsletter-privacy" />
+        <Button type="submit" variant="black" class="subscribe">{t.button}</Button>
+      </form>
+      <p class="message" id="newsletter-message" role="status" data-newsletter-message></p>
+      <p class="privacy" id="newsletter-privacy">{t.privacy}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { background: var(--bone); padding-block: clamp(3.25rem, calc(72 * var(--d)), 6rem); }
+  .grid { display: grid; gap: var(--s3); }
+  section :global(.newsletter-headline) { font-size: var(--fs-h3); line-height: 1.04; letter-spacing: -0.03em; }
+  .text { max-width: 36ch; text-wrap: pretty; font-size: var(--fs-small); color: var(--text-soft); }
+  form { display: grid; }
+  input { width: 100%; height: 3.75rem; padding: 0 1.15rem; border: var(--hairline) solid var(--white); background: var(--white); font-size: max(1rem, var(--fs-small)); }
+  input::placeholder { color: var(--text-mute); opacity: 1; }
+  input[aria-invalid='true'] { border-color: var(--red-deep); box-shadow: inset 0 0 0 2px var(--red-deep); }
+  .message:not(:empty) { margin-top: var(--s2); font-size: var(--fs-small); font-weight: 500; line-height: 1.4; }
+  .privacy { margin-top: var(--s2); font-size: var(--fs-note); color: var(--text-soft); }
+
+  @media (min-width: 48rem) {
+    .grid { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s6); align-items: start; }
+    .sign-up { grid-column: 1 / -1; }
+    form { grid-template-columns: 1fr auto; }
+    input { height: clamp(3.75rem, calc(72 * var(--d)), 5.75rem); }
+    form :global(.subscribe) { min-width: 10rem; min-height: 0; }
+  }
+  @media (min-width: 64rem) {
+    .grid { grid-template-columns: 1.25fr 1.1fr 1.72fr; }
+    .sign-up { grid-column: auto; }
+  }
+</style>

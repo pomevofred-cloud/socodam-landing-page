@@ -1,0 +1,34 @@
+---
+import type { SiteContent } from '../content';
+interface Props { t: SiteContent['proof'] }
+const { t } = Astro.props;
+---
+<section class="proof wrap" aria-label="SOCODAM in numbers">
+  <ul class="stats">
+    {t.items.map((item, i) => (
+      <li data-reveal style={`--i:${i}`}><strong>{item.value}</strong><span>{item.label}</span></li>
+    ))}
+  </ul>
+  <p class="credentials" data-reveal>{t.credentials}</p>
+</section>
+
+<style>
+  .proof { padding-block: clamp(3rem, calc(88 * var(--d)), 7rem) 0; text-align: center; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  li { position: relative; padding-inline: var(--s1); }
+  li + li::before {
+    content: '';
+    position: absolute;
+    inset: 4% auto 2% -1px;
+    width: 2px;
+    background: var(--red);
+  }
+  strong { display: block; font-size: var(--fs-stat); font-weight: 500; line-height: 0.96; letter-spacing: -0.055em; }
+  span { display: block; max-width: 11ch; margin: var(--s2) auto 0; font-size: var(--fs-small); line-height: 1.3; color: var(--text-soft); }
+  .credentials { max-width: 20rem; margin: clamp(2.25rem, calc(56 * var(--d)), 4.5rem) auto 0; font-size: var(--fs-small); font-weight: 500; text-wrap: balance; }
+
+  @media (min-width: 48rem) {
+    span { max-width: none; font-size: var(--fs-body); }
+    .credentials { max-width: none; }
+  }
+</style>
