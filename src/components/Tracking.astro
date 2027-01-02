@@ -23,10 +23,10 @@ const { t, email } = Astro.props;
     </p>
 
     <div class="file" data-file role="group" aria-label={t.sampleTitle}>
-      <dl>
+      <dl data-reveal>
         {t.facts.map((fact) => <div><dt>{fact.label}</dt><dd class:list={{ due: fact.due }}>{fact.value}</dd></div>)}
       </dl>
-      <ol>
+      <ol data-reveal="steps">
         {t.steps.map((step, i) => (
           <li class={step.state} style={`--i:${i}`} aria-current={step.state === 'current' ? 'step' : undefined}>
             <span class="dot">{step.state === 'done' && <Icon name="check" stroke={3} />}</span>
@@ -56,7 +56,7 @@ const { t, email } = Astro.props;
   .ask a { display: inline-flex; align-items: center; gap: var(--s1); min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.25em; }
   .ask[hidden] { display: none; }
 
-  .file { margin-top: var(--s4); transition: opacity 400ms; }
+  .file { margin-top: var(--s4); transition: opacity var(--medium); }
   .file[data-muted] { opacity: 0.35; }
   dl > div { display: flex; justify-content: space-between; gap: var(--s3); padding-block: 0.75rem; border-bottom: var(--hairline) solid var(--rule-dark); }
   dt, .date { color: var(--text-on-dark); font-size: var(--fs-small); }
@@ -98,11 +98,20 @@ const { t, email } = Astro.props;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .file[data-play] li { animation: step 500ms var(--ease) both; animation-delay: calc(var(--i) * 130ms); }
-    .file[data-play] li.done::after { animation: draw-y 450ms var(--ease) both; animation-delay: calc(var(--i) * 130ms + 150ms); }
+    .file[data-play] li { animation: step var(--medium) var(--ease) both; animation-delay: calc(var(--i) * 130ms); }
+    .file[data-play] li.done::after { animation: draw-y var(--medium) var(--ease) both; animation-delay: calc(var(--i) * 130ms + 150ms); }
     @media (min-width: 48rem) {
       .file[data-play] li.done::after { animation-name: draw-x; }
     }
+  }
+  /* First sight: the steps appear in order and the line draws itself up to the current one. */
+  :global(.motion) ol:not(.is-in) { opacity: 1; transform: none; }
+  :global(.motion) ol:not(.is-in) li { opacity: 0; }
+  :global(.motion) ol:not(.is-in) li.done::after { transform: scaleY(0); }
+  :global(.motion) ol.is-in li { transition: opacity var(--medium) var(--ease) calc(var(--i) * 130ms); }
+  :global(.motion) ol.is-in li.done::after { transition: transform var(--medium) var(--ease) calc(var(--i) * 130ms + 150ms); }
+  @media (min-width: 48rem) {
+    :global(.motion) ol:not(.is-in) li.done::after { transform: scaleX(0); }
   }
   @keyframes step { from { opacity: 0; } }
   @keyframes draw-x { from { transform: scaleX(0); } }

@@ -13,7 +13,7 @@ const logos = { socodam, capital, sodassur };
   <Headline lines={t.headline} id="companies-title" class="companies-headline" />
   <div class="grid">
     {t.items.map((company) => (
-      <article class:list={['company', company.theme]}>
+      <article data-reveal class:list={['company', company.theme]}>
         <h3><img class={company.logo} src={logos[company.logo].src} width={logos[company.logo].width} height={logos[company.logo].height} alt={company.name} loading="lazy" /></h3>
         <p>{company.role}</p>
         <ul>{company.services.map((service) => <li>{service}</li>)}</ul>

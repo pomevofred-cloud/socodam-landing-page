@@ -69,7 +69,7 @@ const { t } = Astro.props;
   dialog p { margin-top: var(--s3); font-size: 1.0625rem; line-height: 1.5; color: var(--text-soft); }
 
   @media (prefers-reduced-motion: no-preference) {
-    dialog[open] { animation: open 350ms var(--ease); }
+    dialog[open] { animation: open var(--medium) var(--ease); }
   }
   @keyframes open { from { opacity: 0; transform: translateY(16px); } }
 </style>

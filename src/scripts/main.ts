@@ -1,3 +1,5 @@
+import { startMotion } from './motion';
+
 const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector);
 
 /* Header: full height at the top, compact once the page moves. */
@@ -6,26 +8,10 @@ const onScroll = () => header?.toggleAttribute('data-compact', window.scrollY > 
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* Reveals: each element appears once, together with anything above it that a fast scroll skipped. */
-const pending = Array.from(document.querySelectorAll('[data-reveal]'));
-const revealThrough = (index: number) => {
-  for (const element of pending.slice(0, index + 1)) element.classList.add('is-in');
-};
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        revealThrough(pending.indexOf(entry.target));
-        observer.unobserve(entry.target);
-      }
-    },
-    { rootMargin: '0px 0px -8% 0px' },
-  );
-  pending.forEach((element) => observer.observe(element));
-} else {
-  revealThrough(pending.length);
-}
+startMotion();
+
+/* iOS only shows pressed states once the page listens for touches. */
+addEventListener('touchstart', () => {}, { passive: true });
 
 /* Writing the same text twice is not announced, so clear it first. */
 function announce(target: HTMLElement | null, text: string) {

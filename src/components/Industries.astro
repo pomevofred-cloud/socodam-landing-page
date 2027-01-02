@@ -8,8 +8,8 @@ const { t } = Astro.props;
   <div class="wrap">
     <h2 id="industries-title" data-reveal>{t.title}</h2>
     <div class="wall" role="list">
-      {t.lines.map((line, l) => (
-        <div class="row" role="presentation" data-reveal style={`--i:${l}`}>
+      {t.lines.map((line) => (
+        <div class="row" role="presentation" data-reveal>
           {line.map((item) => (
             <div class="item" role="listitem"><span class="name"><Icon name={item.icon} stroke={1.35} />{item.label}</span></div>
           ))}
@@ -23,7 +23,7 @@ const { t } = Astro.props;
   section { margin-top: var(--section); background: var(--bone); padding-block: clamp(3.5rem, calc(120 * var(--d)), 9rem); }
   h2 { font-size: clamp(1.25rem, calc(28 * var(--d)), 2.35rem); letter-spacing: -0.015em; line-height: 1.2; }
   .wall { padding-top: clamp(1.5rem, calc(80 * var(--d)), 6rem); font-size: var(--fs-wall); font-weight: 500; letter-spacing: -0.03em; line-height: 1.66; white-space: nowrap; }
-  .name { position: relative; display: inline-flex; align-items: center; transition: color 250ms; }
+  .name { position: relative; display: inline-flex; align-items: center; transition: color var(--fast); }
   .name :global(.icon) { width: 0.8em; height: 0.8em; margin-right: 0.55em; }
   .item::after { content: '/'; content: '/' / ''; font-weight: 300; letter-spacing: 0; color: var(--red); margin-left: 0.3em; }
   .row:last-child .item:last-child::after { content: none; }
@@ -46,7 +46,7 @@ const { t } = Astro.props;
       background: currentColor;
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 450ms var(--ease);
+      transition: transform var(--medium) var(--ease);
     }
     .row:first-child .item:first-child .name::after { transform: none; }
   }

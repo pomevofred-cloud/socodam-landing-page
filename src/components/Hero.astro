@@ -9,12 +9,12 @@ interface Props { t: SiteContent['hero'] }
 const { t } = Astro.props;
 ---
 <section class="hero">
-  <div class="wrap"><Headline as="h1" lines={t.headline} class="headline" /></div>
+  <div class="wrap"><Headline as="h1" lines={t.headline} class="headline enter" /></div>
   <div class="stage">
     <Photo src={crew} alt={t.photoAlt} eager sizes="(min-width: 64rem) 67vw, (min-width: 48rem) 75vw, 135vw" class="hero-photo" />
     <div class="panel">
-      <p>{t.text}</p>
-      <div class="actions">
+      <p class="enter" style="--order: 2">{t.text}</p>
+      <div class="actions enter" style="--order: 4">
         <Button href="#story" variant="white" icon="chevron-down">{t.discover}</Button>
         <Button href="#track" variant="outline" icon="chevron-down">{t.track}</Button>
       </div>
@@ -57,12 +57,17 @@ const { t } = Astro.props;
     .hero :global(.hero-photo picture) { position: absolute; inset: 0; }
   }
 
+  /* The headline and photo start at once, so the page can be read while it settles. */
   @media (prefers-reduced-motion: no-preference) {
-    .hero :global(.line) { animation: rise 900ms var(--ease) both; }
-    .hero :global(.line:nth-child(2)) { animation-delay: 70ms; }
-    .hero :global(.line:nth-child(3)) { animation-delay: 140ms; }
-    .hero :global(.hero-photo img) { animation: settle 1.8s var(--ease) both; }
+    .hero :global(.hero-photo picture) { animation: unveil var(--slower) var(--ease) backwards; }
+    .hero :global(.hero-photo img) { animation: settle calc(var(--slower) * 1.4) var(--ease) backwards; }
   }
-  @keyframes rise { from { transform: translateY(0.35em); } }
-  @keyframes settle { from { transform: scale(1.06); } }
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    .hero :global(.headline) { animation: none; }
+    .hero :global(.line) { animation: enter var(--slow) var(--ease) backwards; }
+    .hero :global(.line:nth-child(2)) { animation-delay: var(--stagger); }
+    .hero :global(.line:nth-child(3)) { animation-delay: calc(2 * var(--stagger)); }
+  }
+  @keyframes unveil { from { clip-path: inset(0 0 35% 0); } }
+  @keyframes settle { from { transform: scale(1.05); } }
 </style>

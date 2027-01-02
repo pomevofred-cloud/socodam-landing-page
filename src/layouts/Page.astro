@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/motion.css';
 import { getImage } from 'astro:assets';
 import crew from '../assets/photos/crew.jpg';
 import { site } from '../content/site';
@@ -43,7 +44,6 @@ const fontFace = [['slash', 300], ['regular', 400], ['medium', 500]]
     <link rel="preload" href={asset('fonts/neue-montreal-medium.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={asset('fonts/neue-montreal-regular.woff2')} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontFace} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body id="top">
     <a class="skip" href="#content">{t.skip}</a>

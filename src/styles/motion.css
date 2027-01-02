@@ -1,0 +1,42 @@
+/* The site's motion, in one place. Timings come from tokens.css.
+   `.motion` is added by scripts/motion.ts, only when motion is welcome. */
+
+/* Scroll reveals: add data-reveal to an element, or data-reveal="photo" for an image. */
+.motion [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(var(--rise)); }
+.motion [data-reveal].is-in {
+  transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
+  transition-delay: calc(var(--order, 0) * var(--stagger));
+}
+
+.motion [data-reveal='photo']:not(.is-in) { opacity: 1; transform: none; clip-path: var(--wipe, inset(0 0 100% 0)); }
+.motion [data-reveal='photo'].is-in { clip-path: inset(0); transition: clip-path var(--slower) var(--ease); }
+.motion [data-reveal='photo']:not(.is-in) img { transform: scale(1.05); }
+.motion [data-reveal='photo'].is-in img { transition: transform calc(var(--slower) * 1.4) var(--ease); }
+
+/* Page-load entrance: add class="enter" and, to follow a neighbour, --order. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: enter var(--slow) var(--ease) calc(var(--order, 0) * var(--stagger)) backwards; }
+}
+@keyframes enter { from { opacity: 0; transform: translateY(var(--rise)); } }
+
+/* Counters. The real number keeps its space; the moving digits lie on top of it. */
+.count { position: relative; display: inline-block; }
+.count:has(.count-live) .count-final { opacity: 0; }
+.count-live { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.count-live > span { position: absolute; top: 0; white-space: pre; transform: translateX(-50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .count .count-final { opacity: 1 !important; }
+  .count-live { display: none; }
+}

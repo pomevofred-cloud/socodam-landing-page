@@ -10,8 +10,8 @@ const quote = `mailto:${t.email}?subject=${encodeURIComponent(t.quoteSubject)}&b
 <section id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <Headline lines={t.headline} id="contact-title" class="contact-headline" />
-    <Button href={quote} variant="white" icon="arrow-right" class="quote">{t.quote}</Button>
-    <address>
+    <div data-reveal><Button href={quote} variant="white" icon="arrow-right" class="quote">{t.quote}</Button></div>
+    <address data-reveal>
       <a href={t.phone.href}><Icon name="phone" />{t.phone.label}</a>
       <a href={`mailto:${t.email}`}><Icon name="mail" />{t.email}</a>
       <a href={t.address.href} target="_blank" rel="noopener noreferrer"><Icon name="map-pin" />{t.address.label}</a>

@@ -13,8 +13,8 @@ const { t } = Astro.props;
   <div class="body">
     <Photo src={warehouse} alt={t.photoAlt} sizes="(min-width: 48rem) 70vw, 115vw" class="warehouse-photo" />
     <ul>
-      {t.items.map((item, i) => (
-        <li data-reveal style={`--i:${i}`}><Icon name={item.icon} stroke={1.4} /><h3>{item.label}</h3></li>
+      {t.items.map((item) => (
+        <li data-reveal><Icon name={item.icon} stroke={1.4} /><h3>{item.label}</h3></li>
       ))}
     </ul>
   </div>
@@ -34,8 +34,8 @@ const { t } = Astro.props;
     font-size: var(--fs-service);
   }
   li:last-child { border-bottom-color: transparent; }
-  h3 { font-size: 1em; letter-spacing: -0.03em; line-height: 1.05; transition: transform 400ms var(--ease); }
-  li :global(.icon) { width: 1em; height: 1em; color: var(--red); transition: transform 400ms var(--ease); }
+  h3 { font-size: 1em; letter-spacing: -0.03em; line-height: 1.05; transition: transform var(--medium) var(--ease); }
+  li :global(.icon) { width: 1em; height: 1em; color: var(--red); transition: transform var(--medium) var(--ease); }
 
   @media (min-width: 48rem) {
     .body { grid-template-columns: 54.45% 1fr; }

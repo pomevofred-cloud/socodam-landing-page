@@ -63,8 +63,12 @@
 
   /* Motion */
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
-  --fast: 200ms;
-  --slow: 900ms;
+  --fast: 220ms;    /* colour and state changes */
+  --medium: 420ms;  /* small movements */
+  --slow: 900ms;    /* text entering */
+  --slower: 1200ms; /* photographs entering */
+  --stagger: 80ms;
+  --rise: 24px;
 }
 
 @media (min-width: 48rem) {

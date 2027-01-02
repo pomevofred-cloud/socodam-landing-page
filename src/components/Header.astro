@@ -29,7 +29,7 @@ const { t, phone } = Astro.props;
     border-bottom: var(--hairline) solid transparent;
     font-size: var(--fs-small);
     font-weight: 500;
-    transition: height 450ms var(--ease), border-color var(--fast);
+    transition: height var(--medium) var(--ease), border-color var(--fast);
   }
   .header[data-compact] { height: var(--header-min); border-color: var(--rule); }
 
@@ -38,7 +38,7 @@ const { t, phone } = Astro.props;
   .contact { display: none; }
   .call { font-size: 1.25rem; }
 
-  .brand img { width: var(--header-logo); height: auto; transition: width 450ms var(--ease); }
+  .brand img { width: var(--header-logo); height: auto; transition: width var(--medium) var(--ease); }
   .header[data-compact] .brand img { width: var(--header-logo-min); }
 
   .track {
@@ -68,8 +68,14 @@ const { t, phone } = Astro.props;
     .track { min-width: calc(212 * var(--d)); justify-content: space-between; }
   }
 
+  .side { transition: color var(--fast); }
+  .header :global(.icon) { transition: transform var(--medium) var(--ease); }
+  .side:active { color: var(--red); }
+  .track:active { background: var(--red-deep); }
+
   @media (hover: hover) {
     .side:hover { color: var(--red); }
+    .contact:hover :global(.icon), .track:hover :global(.track-chevron) { transform: translateY(3px); }
     .track:hover { background: var(--red-deep); }
   }
 </style>

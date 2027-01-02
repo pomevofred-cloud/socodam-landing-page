@@ -1,4 +1,5 @@
 ---
+import Count from './Count.astro';
 import Headline from './Headline.astro';
 import Photo from './Photo.astro';
 import archive from '../assets/photos/archive.jpg';
@@ -16,11 +17,11 @@ const { t } = Astro.props;
   <div class="eras">
     <figure class="archive">
       <Photo src={archive} alt={t.then.photoAlt} sizes="(min-width: 48rem) 56vw, 105vw" class="archive-photo" />
-      <figcaption>{t.then.caption}</figcaption>
+      <figcaption data-reveal>{t.then.caption}</figcaption>
     </figure>
-    <div class="era then"><p class="year" data-reveal>{t.then.year}</p><p class="note">{t.then.text}</p></div>
+    <div class="era then"><p class="year" data-reveal><Count value={t.then.year} duration={2000} /></p><p class="note" data-reveal>{t.then.text}</p></div>
     <Photo src={team} alt={t.now.photoAlt} sizes="(min-width: 48rem) 60vw, 125vw" class="team-photo" />
-    <div class="era now"><p class="year" data-reveal>{t.now.year}</p><p class="note">{t.now.text}</p></div>
+    <div class="era now"><p class="year" data-reveal><Count value={t.now.year} duration={2000} /></p><p class="note" data-reveal>{t.now.text}</p></div>
   </div>
 </section>
 
@@ -56,6 +57,9 @@ const { t } = Astro.props;
     .now { grid-column: 1 / 5; grid-row: 2; }
     .eras :global(.team-photo) { grid-column: 5 / 10; grid-row: 2; }
     .eras :global(.archive-photo), .eras :global(.team-photo) { aspect-ratio: auto; position: relative; }
+    /* Each photo opens towards its year. */
+    .eras :global(.archive-photo) { --wipe: inset(0 100% 0 0); }
+    .eras :global(.team-photo) { --wipe: inset(0 0 0 100%); }
     .eras :global(picture) { position: absolute; inset: 0; }
     .era { padding-block: calc(24 * var(--d)) clamp(1.5rem, calc(64 * var(--d)), 5rem); }
     .then { padding-inline: calc(46 * var(--d)) calc(24 * var(--d)); }

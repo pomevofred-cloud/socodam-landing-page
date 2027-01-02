@@ -66,3 +66,9 @@ Copy `src/content/en.ts` to `fr.ts`, translate it, register it in `src/content/i
 
 Icons: [Lucide](https://lucide.dev), ISC licence (`LUCIDE_LICENSE.txt`). Photographs and logos belong to SOCODAM, Capital
 Logistics and SODASSUR.
+
+## Motion
+
+- Timings are tokens in `src/styles/tokens.css`; the styles are in `src/styles/motion.css`; the script is `src/scripts/motion.ts`. There is no animation library.
+- `data-reveal` makes an element rise in when it is first seen. `data-reveal="photo"` unveils an image.
+- `<Count value="40" />` counts up from zero once. The real number is always in the page, for screen readers, print, reduced motion and visitors without JavaScript.

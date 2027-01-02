@@ -1,12 +1,13 @@
 ---
+import Count from './Count.astro';
 import type { SiteContent } from '../content';
 interface Props { t: SiteContent['proof'] }
 const { t } = Astro.props;
 ---
 <section class="proof wrap" aria-label="SOCODAM in numbers">
   <ul class="stats">
-    {t.items.map((item, i) => (
-      <li data-reveal style={`--i:${i}`}><strong>{item.value}</strong><span>{item.label}</span></li>
+    {t.items.map((item) => (
+      <li data-reveal><strong><Count value={item.value} /></strong><span>{item.label}</span></li>
     ))}
   </ul>
   <p class="credentials" data-reveal>{t.credentials}</p>

@@ -1,0 +1,8 @@
+---
+/* A number that counts up from zero once, when it is first seen.
+   The real value is always in the page, so it is what screen readers, print
+   and visitors without JavaScript or with reduced motion get. See scripts/motion.ts. */
+interface Props { value: string; duration?: number }
+const { value, duration = 1500 } = Astro.props;
+---
+<span class="count" data-count={duration}><span class="count-final">{value}</span></span>
